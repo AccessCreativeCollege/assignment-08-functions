@@ -1,0 +1,160 @@
+name: Autograding Tests
+'on':
+- push
+- repository_dispatch
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: File imports without errors
+      id: file-imports-without-errors
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: File imports without errors
+        setup-command: pip install pytest --quiet
+        command: pytest tests/test_task.py::test_file_imports_without_errors -v
+        timeout: 10
+        max-score: 0
+    - name: 'Task 1: multiply'
+      id: task-1-multiply
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: 'Task 1: multiply'
+        setup-command: ''
+        command: pytest tests/test_task.py::test_multiply_basic -v
+        timeout: 10
+        max-score: 10
+    - name: 'Task 2: is_even true cases'
+      id: task-2-is-even-true
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: 'Task 2: is_even true cases'
+        setup-command: ''
+        command: pytest tests/test_task.py::test_is_even_true -v
+        timeout: 10
+        max-score: 5
+    - name: 'Task 2: is_even false cases'
+      id: task-2-is-even-false
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: 'Task 2: is_even false cases'
+        setup-command: ''
+        command: pytest tests/test_task.py::test_is_even_false -v
+        timeout: 10
+        max-score: 5
+    - name: 'Task 2: is_even returns bool'
+      id: task-2-is-even-returns-bool
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: 'Task 2: is_even returns bool'
+        setup-command: ''
+        command: pytest tests/test_task.py::test_is_even_returns_bool -v
+        timeout: 10
+        max-score: 5
+    - name: 'Task 3: clamp within range'
+      id: task-3-clamp-within-range
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: 'Task 3: clamp within range'
+        setup-command: ''
+        command: pytest tests/test_task.py::test_clamp_within_range -v
+        timeout: 10
+        max-score: 5
+    - name: 'Task 3: clamp below minimum'
+      id: task-3-clamp-below-minimum
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: 'Task 3: clamp below minimum'
+        setup-command: ''
+        command: pytest tests/test_task.py::test_clamp_below_minimum -v
+        timeout: 10
+        max-score: 5
+    - name: 'Task 3: clamp above maximum'
+      id: task-3-clamp-above-maximum
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: 'Task 3: clamp above maximum'
+        setup-command: ''
+        command: pytest tests/test_task.py::test_clamp_above_maximum -v
+        timeout: 10
+        max-score: 5
+    - name: 'Task 4: celsius_to_fahrenheit basic'
+      id: task-4-celsius-to-fahrenheit-basic
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: 'Task 4: celsius_to_fahrenheit basic'
+        setup-command: ''
+        command: pytest tests/test_task.py::test_celsius_to_fahrenheit_basic -v
+        timeout: 10
+        max-score: 10
+    - name: 'Task 4: celsius_to_fahrenheit decimal'
+      id: task-4-celsius-to-fahrenheit-decimal
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: 'Task 4: celsius_to_fahrenheit decimal'
+        setup-command: ''
+        command: pytest tests/test_task.py::test_celsius_to_fahrenheit_decimal -v
+        timeout: 10
+        max-score: 5
+    - name: 'Task 5: is_palindrome true'
+      id: task-5-is-palindrome-true
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: 'Task 5: is_palindrome true'
+        setup-command: ''
+        command: pytest tests/test_task.py::test_is_palindrome_true -v
+        timeout: 10
+        max-score: 10
+    - name: 'Task 5: is_palindrome false'
+      id: task-5-is-palindrome-false
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: 'Task 5: is_palindrome false'
+        setup-command: ''
+        command: pytest tests/test_task.py::test_is_palindrome_false -v
+        timeout: 10
+        max-score: 5
+    - name: 'Task 6: apply_discount basic'
+      id: task-6-apply-discount-basic
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: 'Task 6: apply_discount basic'
+        setup-command: ''
+        command: pytest tests/test_task.py::test_apply_discount_basic -v
+        timeout: 10
+        max-score: 10
+    - name: 'Task 6: apply_discount edge cases'
+      id: task-6-apply-discount-edge
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: 'Task 6: apply_discount edge cases'
+        setup-command: ''
+        command: pytest tests/test_task.py::test_apply_discount_zero tests/test_task.py::test_apply_discount_full -v
+        timeout: 10
+        max-score: 5
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        FILE-IMPORTS-WITHOUT-ERRORS_RESULTS: "${{steps.file-imports-without-errors.outputs.result}}"
+        TASK-1-MULTIPLY_RESULTS: "${{steps.task-1-multiply.outputs.result}}"
+        TASK-2-IS-EVEN-TRUE_RESULTS: "${{steps.task-2-is-even-true.outputs.result}}"
+        TASK-2-IS-EVEN-FALSE_RESULTS: "${{steps.task-2-is-even-false.outputs.result}}"
+        TASK-2-IS-EVEN-RETURNS-BOOL_RESULTS: "${{steps.task-2-is-even-returns-bool.outputs.result}}"
+        TASK-3-CLAMP-WITHIN-RANGE_RESULTS: "${{steps.task-3-clamp-within-range.outputs.result}}"
+        TASK-3-CLAMP-BELOW-MINIMUM_RESULTS: "${{steps.task-3-clamp-below-minimum.outputs.result}}"
+        TASK-3-CLAMP-ABOVE-MAXIMUM_RESULTS: "${{steps.task-3-clamp-above-maximum.outputs.result}}"
+        TASK-4-CELSIUS-TO-FAHRENHEIT-BASIC_RESULTS: "${{steps.task-4-celsius-to-fahrenheit-basic.outputs.result}}"
+        TASK-4-CELSIUS-TO-FAHRENHEIT-DECIMAL_RESULTS: "${{steps.task-4-celsius-to-fahrenheit-decimal.outputs.result}}"
+        TASK-5-IS-PALINDROME-TRUE_RESULTS: "${{steps.task-5-is-palindrome-true.outputs.result}}"
+        TASK-5-IS-PALINDROME-FALSE_RESULTS: "${{steps.task-5-is-palindrome-false.outputs.result}}"
+        TASK-6-APPLY-DISCOUNT-BASIC_RESULTS: "${{steps.task-6-apply-discount-basic.outputs.result}}"
+        TASK-6-APPLY-DISCOUNT-EDGE_RESULTS: "${{steps.task-6-apply-discount-edge.outputs.result}}"
+      with:
+        runners: file-imports-without-errors,task-1-multiply,task-2-is-even-true,task-2-is-even-false,task-2-is-even-returns-bool,task-3-clamp-within-range,task-3-clamp-below-minimum,task-3-clamp-above-maximum,task-4-celsius-to-fahrenheit-basic,task-4-celsius-to-fahrenheit-decimal,task-5-is-palindrome-true,task-5-is-palindrome-false,task-6-apply-discount-basic,task-6-apply-discount-edge
